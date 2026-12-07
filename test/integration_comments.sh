@@ -11,6 +11,11 @@ cleanup() {
 trap cleanup EXIT
 
 cat >"${tmp_override}" <<'YAML'
+# The production site excludes demo posts. Include the fixtures by filename.
+include:
+  - _pages
+  - 2022-12-10-giscus-comments.md
+  - 2015-10-20-disqus-comments.md
 giscus:
   repo: alshedivat/al-folio
   repo_id: R_kgDOExample
